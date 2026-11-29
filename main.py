@@ -16,7 +16,7 @@ pygame.display.set_caption("Dungeon Crawler")
 clock = pygame.time.Clock()
 
 #Define game variables 
-level = 1  
+level = 3  
 screen_scroll = [0,0]
 
 #Define player movement variables 
@@ -55,6 +55,7 @@ item_images.append(red_potion)
 #Load weapon images 
 bow_image = scale_img(pygame.image.load('assets/images/weapons/bow.png').convert_alpha(), constants.WEAPON_SCALE)
 arrow_image = scale_img(pygame.image.load('assets/images/weapons/arrow.png').convert_alpha(), constants.WEAPON_SCALE)
+fireball_image = scale_img(pygame.image.load('assets/images/weapons/fireball.png').convert_alpha(), constants.FIREBALL_SCALE)
 
 #Load Tile map images 
 tile_list = []
@@ -194,7 +195,8 @@ while run:
   world.update(screen_scroll) 
   for enemy in enemy_list: 
     enemy.ai(player, world.obstacles_tiles, screen_scroll)
-    enemy.update()
+    if enemy.alive: 
+      enemy.update()
   player.update()
   arrow = bow.update(player)
   if arrow:

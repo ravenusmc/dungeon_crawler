@@ -105,9 +105,9 @@ class Character():
         ai_dx = -constants.ENEMY_SPEED
       if self.rect.centerx < player.rect.centerx:
         ai_dx = constants.ENEMY_SPEED
-      if self.rect.centery > player.rect.centerx:
+      if self.rect.centery > player.rect.centery:
         ai_dy = -constants.ENEMY_SPEED
-      if self.rect.centery < player.rect.centerx:
+      if self.rect.centery < player.rect.centery:
         ai_dy = constants.ENEMY_SPEED
       
     if self.alive: 
