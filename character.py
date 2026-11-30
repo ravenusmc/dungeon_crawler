@@ -119,7 +119,7 @@ class Character():
           player.hit = True 
           player.last_hit = pygame.time.get_ticks()
 
-      #Check if hit 
+      #Check if hit a
       if self.hit == True: 
         self.hit = False 
         self.last_hit = pygame.time.get_ticks() 
