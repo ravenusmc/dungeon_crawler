@@ -1,4 +1,4 @@
-#This file will build the world 
+#This file will build the world and control all elements of that world 
 import constants
 from items import Item  
 from character import Character
