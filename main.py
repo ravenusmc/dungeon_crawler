@@ -1,4 +1,4 @@
-#The main game file that brings everything together for the game. 
+#The main game file that brings everything together for the game and allows it to work 
 import pygame 
 import csv
 import constants
