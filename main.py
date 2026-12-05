@@ -190,7 +190,7 @@ while run:
     dy = constants.SPEED
 
   #move player 
-  screen_scroll = player.move(dx, dy, world.obstacles_tiles)
+  screen_scroll = player.move(dx, dy, world.obstacles_tiles, world.exit_tile)
 
   #Update all objects
   world.update(screen_scroll) 

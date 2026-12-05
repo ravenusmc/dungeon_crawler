@@ -28,8 +28,9 @@ class Character():
     self.rect = pygame.Rect(0, 0, constants.TILE_SIZE * size, constants.TILE_SIZE * size)
     self.rect.center = (x,y)
 
-  def move(self, dx, dy, obstacle_tiles):
+  def move(self, dx, dy, obstacle_tiles, exit_tile = None):
     screen_scroll = [0,0]
+    level_complete = False 
     self.running = False 
     if dx != 0 or dy != 0: 
       self.running = True 
@@ -65,6 +66,10 @@ class Character():
 
     #Logic only applicable  
     if self.char_type == 0:
+      #Check collision with exit ladder 
+      if exit_tile[1].colliderect(self.rect):
+        print('Exit')
+
       #update scroll based on player position 
       #move camera left and right 
       if self.rect.right > (constants.SCREEN_WIDTH - constants.SCROLL_THRESH): 
