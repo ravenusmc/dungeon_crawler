@@ -111,21 +111,20 @@ def draw_info():
   #Show score 
   draw_text(f"X{player.score}", font, constants.WHITE, constants.SCREEN_WIDTH - 100, 15)
 
-#Create empty tile list 
-world_data = []
-for row in range(constants.ROWS):
-    r = [-1] * constants.COLS 
-    world_data.append(r)
-#Load in level data and create world 
-with open(f"levels/level{level}_data.csv", newline="") as csvfile: 
-  reader = csv.reader(csvfile, delimiter=",")
-  for x, row in enumerate(reader):
-    for y, tile in enumerate(row):
-      world_data[x][y] = int(tile)
+#Function to reset level
+def reset_level():
+  damage_text_group.empty()
+  arrow_group.empty()
+  item_group.empty()
+  fireball_group.empty()
+  
+  #Create empty tile list 
+  data = []
+  for row in range(constants.ROWS):
+      r = [-1] * constants.COLS 
+      data.append(r)
+  return data 
 
-world = World()
-world.process_data(world_data, tile_list, item_images, mob_animations)
-      
 #Damage Text Class 
 class DamageText(pygame.sprite.Sprite):
 
@@ -147,6 +146,21 @@ class DamageText(pygame.sprite.Sprite):
     self.counter += 1 
     if self.counter > 30: 
       self.kill()
+
+#Create empty tile list 
+world_data = []
+for row in range(constants.ROWS):
+    r = [-1] * constants.COLS 
+    world_data.append(r)
+#Load in level data and create world 
+with open(f"levels/level{level}_data.csv", newline="") as csvfile: 
+  reader = csv.reader(csvfile, delimiter=",")
+  for x, row in enumerate(reader):
+    for y, tile in enumerate(row):
+      world_data[x][y] = int(tile)
+
+world = World()
+world.process_data(world_data, tile_list, item_images, mob_animations)
 
 # Create Player 
 player = world.player
@@ -190,7 +204,7 @@ while run:
     dy = constants.SPEED
 
   #move player 
-  screen_scroll = player.move(dx, dy, world.obstacles_tiles, world.exit_tile)
+  screen_scroll, level_complete = player.move(dx, dy, world.obstacles_tiles, world.exit_tile)
 
   #Update all objects
   world.update(screen_scroll) 
@@ -227,6 +241,18 @@ while run:
   item_group.draw(screen)
   draw_info()
   score_coin.draw(screen)
+
+  #Check level complete 
+  if level_complete == True: 
+    level += 1
+    world_data = reset_level()
+    with open(f"levels/level{level}_data.csv", newline="") as csvfile: 
+      reader = csv.reader(csvfile, delimiter=",")
+      for x, row in enumerate(reader):
+        for y, tile in enumerate(row):
+          world_data[x][y] = int(tile)
+    world = World()
+    world.process_data(world_data, tile_list, item_images, mob_animations)
 
   #Event handler 
   for event in pygame.event.get():
