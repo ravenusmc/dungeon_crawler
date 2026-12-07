@@ -253,6 +253,17 @@ while run:
           world_data[x][y] = int(tile)
     world = World()
     world.process_data(world_data, tile_list, item_images, mob_animations)
+    temp_hp = player.health
+    temp_score = player.score
+    player = world.player
+    player.health = temp_hp
+    player.score = temp_score
+    enemy_list = world.character_list
+    score_coin = Item(constants.SCREEN_WIDTH - 115, 23, 0, coin_images, True)
+    item_group.add(score_coin)
+    for item in world.item_list:
+      item_group.add(item)
+    
 
   #Event handler 
   for event in pygame.event.get():
