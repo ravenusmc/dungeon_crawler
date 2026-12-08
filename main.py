@@ -147,6 +147,19 @@ class DamageText(pygame.sprite.Sprite):
     if self.counter > 30: 
       self.kill()
 
+class ScreenFade():
+
+  def __init__(self, direction, colour, speed):
+    self.direction = direction
+    self.colour = colour
+    self.speed = speed
+    self.fade_counter = 0
+
+  
+
+  
+
+
 #Create empty tile list 
 world_data = []
 for row in range(constants.ROWS):
@@ -181,6 +194,9 @@ item_group.add(score_coin)
 #Add items from the level data 
 for item in world.item_list:
   item_group.add(item)
+
+#Create Screen fades 
+intro_fade = ScreenFade(1, constants.BLACK, 4)
 
 #Main game loop 
 run = True
