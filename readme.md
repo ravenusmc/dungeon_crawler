@@ -5,7 +5,7 @@ This is a game made with Python's pygame library. It is a simple dungeon crawler
 course off of Udemy - so no, I'm not building this all by myself. I've been meaning to build this for a long time. The game is similar to an old 
 Nintendo or even Sega Master system game where one wonders around a dungeon. 
 
-I'm actually quite happy with this game and what it has taught me so far. 
+I'm actually quite happy with this game and what it has taught me so far. Even though in general I do not like making games. 
 
 
 # Getting started
