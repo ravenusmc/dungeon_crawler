@@ -17,6 +17,7 @@ clock = pygame.time.Clock()
 
 #Define game variables 
 level = 1  
+start_intro = False
 screen_scroll = [0,0]
 
 #Define player movement variables 
@@ -155,6 +156,10 @@ class ScreenFade():
     self.speed = speed
     self.fade_counter = 0
 
+  def fade(self):
+    if self.direction == 1: 
+      pygame.draw.rect(screen, self.colour, (0,0, constants.SCREEN_WIDTH // 2, constants.SCREEN_HEIGHT))
+
   
 
   
@@ -260,6 +265,7 @@ while run:
 
   #Check level complete 
   if level_complete == True: 
+    start_intro = True
     level += 1
     world_data = reset_level()
     with open(f"levels/level{level}_data.csv", newline="") as csvfile: 
@@ -279,7 +285,9 @@ while run:
     item_group.add(score_coin)
     for item in world.item_list:
       item_group.add(item)
-    
+
+  if start_intro == True: 
+    intro_fade.fade()
 
   #Event handler 
   for event in pygame.event.get():
