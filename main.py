@@ -157,10 +157,13 @@ class ScreenFade():
     self.fade_counter = 0
 
   def fade(self):
+    fade_complete = False
+    self.fade_counter += self.speed
     if self.direction == 1: 
-      pygame.draw.rect(screen, self.colour, (0,0, constants.SCREEN_WIDTH // 2, constants.SCREEN_HEIGHT))
-
-  
+      pygame.draw.rect(screen, self.colour, (0 - self.fade_counter, 0, constants.SCREEN_WIDTH // 2, constants.SCREEN_HEIGHT))
+    if self.fade_counter >= constants.SCREEN_WIDTH:
+      fade_complete = True
+    return fade_complete
 
   
 
@@ -287,7 +290,9 @@ while run:
       item_group.add(item)
 
   if start_intro == True: 
-    intro_fade.fade()
+    if intro_fade.fade(): 
+      start_intro = False 
+      intro_fade.fade_counter = 0
 
   #Event handler 
   for event in pygame.event.get():
