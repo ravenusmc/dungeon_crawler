@@ -17,7 +17,7 @@ clock = pygame.time.Clock()
 
 #Define game variables 
 level = 1  
-start_intro = False
+start_intro = True
 screen_scroll = [0,0]
 
 #Define player movement variables 
@@ -161,6 +161,9 @@ class ScreenFade():
     self.fade_counter += self.speed
     if self.direction == 1: 
       pygame.draw.rect(screen, self.colour, (0 - self.fade_counter, 0, constants.SCREEN_WIDTH // 2, constants.SCREEN_HEIGHT))
+      pygame.draw.rect(screen, self.colour, (constants.SCREEN_WIDTH // 2 + self.fade_counter, 0, constants.SCREEN_WIDTH, constants.SCREEN_WIDTH))
+      pygame.draw.rect(screen, self.colour, (0, 0 - self.fade_counter, constants.SCREEN_WIDTH, constants.SCREEN_HEIGHT // 2))
+      pygame.draw.rect(screen, self.colour, (0, constants.SCREEN_HEIGHT // 2 + self.fade_counter, constants.SCREEN_WIDTH, constants.SCREEN_HEIGHT))
     if self.fade_counter >= constants.SCREEN_WIDTH:
       fade_complete = True
     return fade_complete
@@ -303,7 +306,7 @@ while run:
       if event.key == pygame.K_a: 
         moving_left = True 
       if event.key == pygame.K_d: 
-        moving_right = True 
+        moving_right = True  
       if event.key == pygame.K_w: 
         moving_up = True 
       if event.key == pygame.K_s: 
