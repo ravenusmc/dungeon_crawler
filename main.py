@@ -168,9 +168,6 @@ class ScreenFade():
       fade_complete = True
     return fade_complete
 
-  
-
-
 #Create empty tile list 
 world_data = []
 for row in range(constants.ROWS):
@@ -218,41 +215,43 @@ while run:
 
   screen.fill(constants.BG)
 
-  #Calculate player movement 
-  dx = 0 # How much left vs right 
-  dy = 0 # How much up and down 
-  if moving_right == True: 
-    dx = constants.SPEED
-  if moving_left == True: 
-    dx = -constants.SPEED
-  if moving_up == True: 
-    dy = -constants.SPEED
-  if moving_down == True: 
-    dy = constants.SPEED
+  if player.alive: 
 
-  #move player 
-  screen_scroll, level_complete = player.move(dx, dy, world.obstacles_tiles, world.exit_tile)
+    #Calculate player movement 
+    dx = 0 # How much left vs right 
+    dy = 0 # How much up and down 
+    if moving_right == True: 
+      dx = constants.SPEED
+    if moving_left == True: 
+      dx = -constants.SPEED
+    if moving_up == True: 
+      dy = -constants.SPEED
+    if moving_down == True: 
+      dy = constants.SPEED
 
-  #Update all objects
-  world.update(screen_scroll) 
-  for enemy in enemy_list: 
-    fireball = enemy.ai(player, world.obstacles_tiles, screen_scroll, fireball_image)
-    if fireball: 
-      fireball_group.add(fireball)
-    if enemy.alive: 
-      enemy.update()
-  player.update()
-  arrow = bow.update(player)
-  if arrow:
-    arrow_group.add(arrow)
-  for arrow in arrow_group: 
-    damage, damage_pos = arrow.update(screen_scroll, world.obstacles_tiles, enemy_list) 
-    if damage: 
-      damage_text = DamageText(damage_pos.centerx, damage_pos.y, str(damage), constants.RED)
-      damage_text_group.add(damage_text)
-  damage_text_group.update()
-  fireball_group.update(screen_scroll, player)
-  item_group.update(screen_scroll, player)
+    #move player 
+    screen_scroll, level_complete = player.move(dx, dy, world.obstacles_tiles, world.exit_tile)
+
+    #Update all objects
+    world.update(screen_scroll) 
+    for enemy in enemy_list: 
+      fireball = enemy.ai(player, world.obstacles_tiles, screen_scroll, fireball_image)
+      if fireball: 
+        fireball_group.add(fireball)
+      if enemy.alive: 
+        enemy.update()
+    player.update()
+    arrow = bow.update(player)
+    if arrow:
+      arrow_group.add(arrow)
+    for arrow in arrow_group: 
+      damage, damage_pos = arrow.update(screen_scroll, world.obstacles_tiles, enemy_list) 
+      if damage: 
+        damage_text = DamageText(damage_pos.centerx, damage_pos.y, str(damage), constants.RED)
+        damage_text_group.add(damage_text)
+    damage_text_group.update()
+    fireball_group.update(screen_scroll, player)
+    item_group.update(screen_scroll, player)
 
   #Draw player on screen 
   world.draw(screen)
