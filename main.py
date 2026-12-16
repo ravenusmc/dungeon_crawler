@@ -164,6 +164,8 @@ class ScreenFade():
       pygame.draw.rect(screen, self.colour, (constants.SCREEN_WIDTH // 2 + self.fade_counter, 0, constants.SCREEN_WIDTH, constants.SCREEN_WIDTH))
       pygame.draw.rect(screen, self.colour, (0, 0 - self.fade_counter, constants.SCREEN_WIDTH, constants.SCREEN_HEIGHT // 2))
       pygame.draw.rect(screen, self.colour, (0, constants.SCREEN_HEIGHT // 2 + self.fade_counter, constants.SCREEN_WIDTH, constants.SCREEN_HEIGHT))
+    elif self.direction == 2:
+      pygame.draw.rect(screen, self.colour, (0,0, constants.SCREEN_WIDTH, 0))
     if self.fade_counter >= constants.SCREEN_WIDTH:
       fade_complete = True
     return fade_complete
@@ -205,6 +207,7 @@ for item in world.item_list:
 
 #Create Screen fades 
 intro_fade = ScreenFade(1, constants.BLACK, 4)
+death_fade = ScreenFade(1, constants.PINK, 4)
 
 #Main game loop 
 run = True
@@ -295,6 +298,10 @@ while run:
     if intro_fade.fade(): 
       start_intro = False 
       intro_fade.fade_counter = 0
+
+  #Show Death Screen 
+  if player.alive == False:
+    death_fade.fade()
 
   #Event handler 
   for event in pygame.event.get():
