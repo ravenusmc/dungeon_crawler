@@ -165,7 +165,7 @@ class ScreenFade():
       pygame.draw.rect(screen, self.colour, (0, 0 - self.fade_counter, constants.SCREEN_WIDTH, constants.SCREEN_HEIGHT // 2))
       pygame.draw.rect(screen, self.colour, (0, constants.SCREEN_HEIGHT // 2 + self.fade_counter, constants.SCREEN_WIDTH, constants.SCREEN_HEIGHT))
     elif self.direction == 2:
-      pygame.draw.rect(screen, self.colour, (0,0, constants.SCREEN_WIDTH, 0))
+      pygame.draw.rect(screen, self.colour, (0,0, constants.SCREEN_WIDTH, 0 + self.fade_counter))
     if self.fade_counter >= constants.SCREEN_WIDTH:
       fade_complete = True
     return fade_complete

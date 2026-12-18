@@ -40,4 +40,4 @@ as well as npm. I also have to say that this part is really old so may not work!
 
 # Preview
 
-To see a video that talks about this project please go here: COMING SOON - Maybe - One Day...this will happen. 
+To see a video that talks about this project please go here: COMING SOON - Maybe - One Day...this will happen. Something that I have to get on top of. 
