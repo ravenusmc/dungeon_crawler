@@ -301,7 +301,26 @@ while run:
 
   #Show Death Screen 
   if player.alive == False:
-    death_fade.fade()
+    if death_fade.fade():
+      death_fade.fade_counter = 0
+      start_intro = True 
+      world_data = reset_level()
+      with open(f"levels/level{level}_data.csv", newline="") as csvfile: 
+        reader = csv.reader(csvfile, delimiter=",")
+        for x, row in enumerate(reader):
+          for y, tile in enumerate(row):
+            world_data[x][y] = int(tile)
+      world = World()
+      world.process_data(world_data, tile_list, item_images, mob_animations)
+      temp_score = player.score
+      player = world.player
+      player.score = temp_score
+      enemy_list = world.character_list
+      score_coin = Item(constants.SCREEN_WIDTH - 115, 23, 0, coin_images, True)
+      item_group.add(score_coin)
+      for item in world.item_list:
+        item_group.add(item)
+
 
   #Event handler 
   for event in pygame.event.get():
