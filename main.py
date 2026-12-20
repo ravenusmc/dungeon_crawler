@@ -6,6 +6,7 @@ from character import Character
 from weapon import Weapon
 from items import Item 
 from world import World 
+from button import Button 
 
 pygame.init()
 
@@ -34,6 +35,9 @@ def scale_img(image, scale):
   w = image.get_width()
   h = image.get_height()
   return pygame.transform.scale(image, (w* scale, h * scale))
+
+#Load button images 
+restart_img = scale_img(pygame.image.load('assets/images/buttons/button_restart.png').convert_alpha(), constants.BUTTON_SCALE)
 
 #Load Heart images 
 heart_empty = scale_img(pygame.image.load('assets/images/items/heart_empty.png').convert_alpha(), constants.ITEM_SCALE)
@@ -209,6 +213,9 @@ for item in world.item_list:
 intro_fade = ScreenFade(1, constants.BLACK, 4)
 death_fade = ScreenFade(1, constants.PINK, 4)
 
+#Create button 
+restart_button = Button(constants.SCREEN_WIDTH // 2 - 175, constants.SCREEN_HEIGHT // 2 - 150, restart_img)
+
 #Main game loop 
 run = True
 while run:
@@ -302,6 +309,7 @@ while run:
   #Show Death Screen 
   if player.alive == False:
     if death_fade.fade():
+      restart_button.draw(screen)
       death_fade.fade_counter = 0
       start_intro = True 
       world_data = reset_level()
