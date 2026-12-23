@@ -7,7 +7,7 @@ Nintendo or even Sega Master system game where one wonders around a dungeon.
 
 I'm actually quite happy with this game and what it has taught me so far. Even though in general I do not like making games. But maybe that will change with time! 
 
-I do find the game a bit tough - but I guess that's what you get for playing a Nintendo like game!
+I do find the game a bit tough - but I guess that's what you get for playing a Nintendo like game that drove me insane!
 
 
 # Getting started
