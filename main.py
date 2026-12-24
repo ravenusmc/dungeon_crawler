@@ -18,6 +18,8 @@ clock = pygame.time.Clock()
 
 #Define game variables 
 level = 1  
+start_game = False 
+pause_game = False
 start_intro = True
 screen_scroll = [0,0]
 
@@ -37,7 +39,11 @@ def scale_img(image, scale):
   return pygame.transform.scale(image, (w* scale, h * scale))
 
 #Load button images 
+start_img = scale_img(pygame.image.load('assets/images/buttons/button_start.png').convert_alpha(), constants.BUTTON_SCALE)
+exit_img = scale_img(pygame.image.load('assets/images/buttons/button_exit.png').convert_alpha(), constants.BUTTON_SCALE)
+resume_img = scale_img(pygame.image.load('assets/images/buttons/button_resume.png').convert_alpha(), constants.BUTTON_SCALE)
 restart_img = scale_img(pygame.image.load('assets/images/buttons/button_restart.png').convert_alpha(), constants.BUTTON_SCALE)
+
 
 #Load Heart images 
 heart_empty = scale_img(pygame.image.load('assets/images/items/heart_empty.png').convert_alpha(), constants.ITEM_SCALE)
@@ -214,7 +220,10 @@ intro_fade = ScreenFade(1, constants.BLACK, 4)
 death_fade = ScreenFade(1, constants.PINK, 4)
 
 #Create button 
+start_button = Button(constants.SCREEN_WIDTH // 2 - 145, constants.SCREEN_HEIGHT // 2 - 150, start_img)
+exit_button = Button(constants.SCREEN_WIDTH // 2 - 110, constants.SCREEN_HEIGHT // 2 + 50, exit_img)
 restart_button = Button(constants.SCREEN_WIDTH // 2 - 175, constants.SCREEN_HEIGHT // 2 - 50, restart_img)
+resume_button = Button(constants.SCREEN_WIDTH // 2 - 17, constants.SCREEN_HEIGHT // 2 - 150, resume_img)
 
 #Main game loop 
 run = True
