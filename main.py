@@ -232,112 +232,116 @@ while run:
   #Control frame rate 
   clock.tick(constants.FPS)
 
-  screen.fill(constants.BG)
+  if start_game == False: 
+    screen.fill(constants.MENU_BG)
+    start_button.draw(screen)
+    if exit_button.draw(screen):
+      run = False 
+  else: 
+    screen.fill(constants.BG)
 
-  if player.alive: 
+    if player.alive: 
+      #Calculate player movement 
+      dx = 0 # How much left vs right 
+      dy = 0 # How much up and down 
+      if moving_right == True: 
+        dx = constants.SPEED
+      if moving_left == True: 
+        dx = -constants.SPEED
+      if moving_up == True: 
+        dy = -constants.SPEED
+      if moving_down == True: 
+        dy = constants.SPEED
 
-    #Calculate player movement 
-    dx = 0 # How much left vs right 
-    dy = 0 # How much up and down 
-    if moving_right == True: 
-      dx = constants.SPEED
-    if moving_left == True: 
-      dx = -constants.SPEED
-    if moving_up == True: 
-      dy = -constants.SPEED
-    if moving_down == True: 
-      dy = constants.SPEED
+      #move player 
+      screen_scroll, level_complete = player.move(dx, dy, world.obstacles_tiles, world.exit_tile)
 
-    #move player 
-    screen_scroll, level_complete = player.move(dx, dy, world.obstacles_tiles, world.exit_tile)
+      #Update all objects
+      world.update(screen_scroll) 
+      for enemy in enemy_list: 
+        fireball = enemy.ai(player, world.obstacles_tiles, screen_scroll, fireball_image)
+        if fireball: 
+          fireball_group.add(fireball)
+        if enemy.alive: 
+          enemy.update()
+      player.update()
+      arrow = bow.update(player)
+      if arrow:
+        arrow_group.add(arrow)
+      for arrow in arrow_group: 
+        damage, damage_pos = arrow.update(screen_scroll, world.obstacles_tiles, enemy_list) 
+        if damage: 
+          damage_text = DamageText(damage_pos.centerx, damage_pos.y, str(damage), constants.RED)
+          damage_text_group.add(damage_text)
+      damage_text_group.update()
+      fireball_group.update(screen_scroll, player)
+      item_group.update(screen_scroll, player)
 
-    #Update all objects
-    world.update(screen_scroll) 
-    for enemy in enemy_list: 
-      fireball = enemy.ai(player, world.obstacles_tiles, screen_scroll, fireball_image)
-      if fireball: 
-        fireball_group.add(fireball)
-      if enemy.alive: 
-        enemy.update()
-    player.update()
-    arrow = bow.update(player)
-    if arrow:
-      arrow_group.add(arrow)
+    #Draw player on screen 
+    world.draw(screen)
+    for enemy in enemy_list:
+      enemy.draw(screen)
+    player.draw(screen)
+    bow.draw(screen)
     for arrow in arrow_group: 
-      damage, damage_pos = arrow.update(screen_scroll, world.obstacles_tiles, enemy_list) 
-      if damage: 
-        damage_text = DamageText(damage_pos.centerx, damage_pos.y, str(damage), constants.RED)
-        damage_text_group.add(damage_text)
-    damage_text_group.update()
-    fireball_group.update(screen_scroll, player)
-    item_group.update(screen_scroll, player)
+      arrow.draw(screen)
+    for fireball in fireball_group:
+      fireball.draw(screen)
+    damage_text_group.draw(screen)
+    item_group.draw(screen)
+    draw_info()
+    score_coin.draw(screen)
 
-  #Draw player on screen 
-  world.draw(screen)
-  for enemy in enemy_list:
-    enemy.draw(screen)
-  player.draw(screen)
-  bow.draw(screen)
-  for arrow in arrow_group: 
-    arrow.draw(screen)
-  for fireball in fireball_group:
-    fireball.draw(screen)
-  damage_text_group.draw(screen)
-  item_group.draw(screen)
-  draw_info()
-  score_coin.draw(screen)
+    #Check level complete 
+    if level_complete == True: 
+      start_intro = True
+      level += 1
+      world_data = reset_level()
+      with open(f"levels/level{level}_data.csv", newline="") as csvfile: 
+        reader = csv.reader(csvfile, delimiter=",")
+        for x, row in enumerate(reader):
+          for y, tile in enumerate(row):
+            world_data[x][y] = int(tile)
+      world = World()
+      world.process_data(world_data, tile_list, item_images, mob_animations)
+      temp_hp = player.health
+      temp_score = player.score
+      player = world.player
+      player.health = temp_hp
+      player.score = temp_score
+      enemy_list = world.character_list
+      score_coin = Item(constants.SCREEN_WIDTH - 115, 23, 0, coin_images, True)
+      item_group.add(score_coin)
+      for item in world.item_list:
+        item_group.add(item)
 
-  #Check level complete 
-  if level_complete == True: 
-    start_intro = True
-    level += 1
-    world_data = reset_level()
-    with open(f"levels/level{level}_data.csv", newline="") as csvfile: 
-      reader = csv.reader(csvfile, delimiter=",")
-      for x, row in enumerate(reader):
-        for y, tile in enumerate(row):
-          world_data[x][y] = int(tile)
-    world = World()
-    world.process_data(world_data, tile_list, item_images, mob_animations)
-    temp_hp = player.health
-    temp_score = player.score
-    player = world.player
-    player.health = temp_hp
-    player.score = temp_score
-    enemy_list = world.character_list
-    score_coin = Item(constants.SCREEN_WIDTH - 115, 23, 0, coin_images, True)
-    item_group.add(score_coin)
-    for item in world.item_list:
-      item_group.add(item)
+    if start_intro == True: 
+      if intro_fade.fade(): 
+        start_intro = False 
+        intro_fade.fade_counter = 0
 
-  if start_intro == True: 
-    if intro_fade.fade(): 
-      start_intro = False 
-      intro_fade.fade_counter = 0
-
-  #Show Death Screen 
-  if player.alive == False:
-    if death_fade.fade():
-      if restart_button.draw(screen):
-        death_fade.fade_counter = 0
-        start_intro = True 
-        world_data = reset_level()
-        with open(f"levels/level{level}_data.csv", newline="") as csvfile: 
-          reader = csv.reader(csvfile, delimiter=",")
-          for x, row in enumerate(reader):
-            for y, tile in enumerate(row):
-              world_data[x][y] = int(tile)
-        world = World()
-        world.process_data(world_data, tile_list, item_images, mob_animations)
-        temp_score = player.score
-        player = world.player
-        player.score = temp_score
-        enemy_list = world.character_list
-        score_coin = Item(constants.SCREEN_WIDTH - 115, 23, 0, coin_images, True)
-        item_group.add(score_coin)
-        for item in world.item_list:
-          item_group.add(item)
-
+    #Show Death Screen 
+    if player.alive == False:
+      if death_fade.fade():
+        if restart_button.draw(screen):
+          death_fade.fade_counter = 0
+          start_intro = True 
+          world_data = reset_level()
+          with open(f"levels/level{level}_data.csv", newline="") as csvfile: 
+            reader = csv.reader(csvfile, delimiter=",")
+            for x, row in enumerate(reader):
+              for y, tile in enumerate(row):
+                world_data[x][y] = int(tile)
+          world = World()
+          world.process_data(world_data, tile_list, item_images, mob_animations)
+          temp_score = player.score
+          player = world.player
+          player.score = temp_score
+          enemy_list = world.character_list
+          score_coin = Item(constants.SCREEN_WIDTH - 115, 23, 0, coin_images, True)
+          item_group.add(score_coin)
+          for item in world.item_list:
+            item_group.add(item)
 
   #Event handler 
   for event in pygame.event.get():
