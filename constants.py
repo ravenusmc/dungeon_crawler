@@ -1,4 +1,4 @@
-# This file will contain all of the constants. 
+# This file will contain all of the constants used in the game. 
 FPS = 60
 SCREEN_WIDTH = 800 
 SCREEN_HEIGHT = 600
