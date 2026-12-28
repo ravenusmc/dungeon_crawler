@@ -1,5 +1,6 @@
 #The main game file that brings everything together for the game. 
 import pygame 
+from pygame import mixer 
 import csv
 import constants
 from character import Character
@@ -8,6 +9,7 @@ from items import Item
 from world import World 
 from button import Button 
 
+mixer.init()
 pygame.init()
 
 screen = pygame.display.set_mode((constants.SCREEN_WIDTH, constants.SCREEN_HEIGHT))
@@ -38,12 +40,23 @@ def scale_img(image, scale):
   h = image.get_height()
   return pygame.transform.scale(image, (w* scale, h * scale))
 
+
+#Load Music and Sounds 
+pygame.mixer.music.load("assets/audio/music.wav")
+pygame.mixer.music.set_volume(0.3)
+pygame.mixer.music.play(-1,0.0,5000)
+
+#Sound effects 
+shot_fx = pygame.mixer.Sound("assets/audio/arrow_shot.mp3")
+shot_fx.set_volume(0.5)
+hit_fx = pygame.mixer.Sound("assets/audio/arrow_hit.wav")
+hit_fx.set_volume(0.5)
+
 #Load button images 
 start_img = scale_img(pygame.image.load('assets/images/buttons/button_start.png').convert_alpha(), constants.BUTTON_SCALE)
 exit_img = scale_img(pygame.image.load('assets/images/buttons/button_exit.png').convert_alpha(), constants.BUTTON_SCALE)
 resume_img = scale_img(pygame.image.load('assets/images/buttons/button_resume.png').convert_alpha(), constants.BUTTON_SCALE)
 restart_img = scale_img(pygame.image.load('assets/images/buttons/button_restart.png').convert_alpha(), constants.BUTTON_SCALE)
-
 
 #Load Heart images 
 heart_empty = scale_img(pygame.image.load('assets/images/items/heart_empty.png').convert_alpha(), constants.ITEM_SCALE)
@@ -278,11 +291,13 @@ while run:
         arrow = bow.update(player)
         if arrow:
           arrow_group.add(arrow)
+          shot_fx.play()
         for arrow in arrow_group: 
           damage, damage_pos = arrow.update(screen_scroll, world.obstacles_tiles, enemy_list) 
           if damage: 
             damage_text = DamageText(damage_pos.centerx, damage_pos.y, str(damage), constants.RED)
             damage_text_group.add(damage_text)
+            hit_fx.play()
         damage_text_group.update()
         fireball_group.update(screen_scroll, player)
         item_group.update(screen_scroll, player)
