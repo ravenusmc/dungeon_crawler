@@ -51,6 +51,10 @@ shot_fx = pygame.mixer.Sound("assets/audio/arrow_shot.mp3")
 shot_fx.set_volume(0.5)
 hit_fx = pygame.mixer.Sound("assets/audio/arrow_hit.wav")
 hit_fx.set_volume(0.5)
+coin_fx = pygame.mixer.Sound("assets/audio/coin.wav")
+coin_fx.set_volume(0.5)
+heal_fx = pygame.mixer.Sound("assets/audio/heal.wav")
+heal_fx.set_volume(0.5)
 
 #Load button images 
 start_img = scale_img(pygame.image.load('assets/images/buttons/button_start.png').convert_alpha(), constants.BUTTON_SCALE)
@@ -300,7 +304,7 @@ while run:
             hit_fx.play()
         damage_text_group.update()
         fireball_group.update(screen_scroll, player)
-        item_group.update(screen_scroll, player)
+        item_group.update(screen_scroll, player, coin_fx, heal_fx)
 
       #Draw player on screen 
       world.draw(screen)
